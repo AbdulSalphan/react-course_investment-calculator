@@ -15,18 +15,18 @@ let INPUT_VALUES = {
 function App() {
   const [inputSystem, setInputSystem] = useState(INPUT_VALUES);
 
+  let inputIsValid = inputSystem.duration >= 1;
+
   function inputHandler(event) {
     setInputSystem(prevInputSystem => {
       let updatedInputSystem = {
         ...prevInputSystem,
-        [event.target.name]: event.target.value,
+        [event.target.name]: +event.target.value,
       }
 
       return updatedInputSystem;
     })
   }
-
-  console.log(inputSystem);
 
   let resultsData = calculateInvestmentResults(inputSystem);
 
@@ -34,7 +34,7 @@ function App() {
     <div className="app-wrapper">
       <Header />
       <InputForm inputHandler={inputHandler} />
-      <ResultTable results={resultsData} />
+      {inputIsValid ? <ResultTable results={resultsData} /> : <p className="center">Please enter a positive number of years.</p>}
     </div>
   )
 }

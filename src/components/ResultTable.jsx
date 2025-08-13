@@ -19,7 +19,7 @@ export default function ResultTable({results}) {
                         <td>{formatter.format(resultRow.valueEndOfYear)}</td>
                         <td>{formatter.format(resultRow.interest)}</td>
                         <td>{formatter.format(resultRow.totalInterest)}</td>
-                        <td>{formatter.format(resultRow.annualInvestment)}</td>
+                        <td>{formatter.format(resultRow.totalInvestment)}</td>
                     </tr>
                 ))}
             </tbody>
